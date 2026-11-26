@@ -1,53 +1,47 @@
 const btn = document.getElementById('btn');
+const form = document.getElementById('form');
 
-btn.addEventListener("click", (e) => {
+form.addEventListener("submit", (e) => {
     e.preventDefault();
-    btn.classList.add("transform");
-    setTimeout(() => btn.classList.remove("transform"), 300);
+
     const checkboxes = document.querySelectorAll('input[name="choice"]:checked');
-    const values = Array.from(checkboxes).map(cbox => cbox.value);
-    console.log(values);
-    const act = activities(values);
-    console.log(act);
+    const activites = Array.from(checkboxes).map(cbox => cbox.value).join(', ');
 
-    const numbers = document.querySelectorAll('input[type="number"]');
-    const ages = Array.from(numbers).map(num => num.value); 
-    const isNeg = ages.filter(age => age < 0);
+    const age1 = parseInt(document.getElementById('first').value) || 0;
+    const age2 = parseInt(document.getElementById('second').value) || 0;
+    const age3 = parseInt(document.getElementById('third').value) || 0;
+    const age4 = parseInt(document.getElementById('four').value) || 0;
+    const age5 = parseInt(document.getElementById('five').value) || 0;
+    const age6 = parseInt(document.getElementById('six').value) || 0;
+    const totalParticipants = age1 + age2 + age3 + age4 + age5 + age6;
 
-    const n = numValue(ages);
-    console.log(n);
+    const formData = {
+        activites: activites,
+        age1: age1,
+        age2: age2,
+        age3: age3,
+        age4: age4,
+        age5: age5,
+        age6: age6,
+        totalParticipants: totalParticipants
+    };
+    console.log(formData)
 
-    if (values.length === 0) {
-        alert("Veuillez sélectionner au moins une activité.");
-    } else if (n === 0 || isNeg.length !== 0) {
-        alert("Veuillez indiquer au moins un nombre associé à une tranche d'âge.");
-    } else {
+    const url = "https://script.google.com/macros/s/AKfycbxEABXFg87CwxUwzHyz4jqXQ8Crcegaqg9De4UwwiBFvoDKccLHHLJQwm4Z9J76uAhQSA/exec"
+    fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(() => {
+        document.getElementById('form').reset();
         window.location.replace("/thanks.html");
-    }
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+        alert('Une erreur est survenue lors de l\'envoi.');
+    });
 });
-
-const numValue = (ages) => {
-    let n = 0;
-    for (let i = 0; i < ages.length; i++) {
-        if (ages[i] !== "") {
-            n += Number(ages[i]);
-        }
-    }
-    return n;
-};
-
-let arr = [];
-let obj = {name: '', number: 0};
-let num = 0;
-const activities = (values) => {
-    for (let i = 0; i < values.length; i++) {
-        obj = {name: values[i], number: num + 1};
-        if (arr.some(activity => activity.name === values[i])) {
-            const activity = arr.find(activity => activity.name === values[i]);
-            activity.number += 1;
-       } else {
-            arr.push(obj);
-       }
-    }
-    return arr;
-};
