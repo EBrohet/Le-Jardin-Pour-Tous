@@ -7,6 +7,11 @@ form.addEventListener("submit", (e) => {
     const checkboxes = document.querySelectorAll('input[name="choice"]:checked');
     const activites = Array.from(checkboxes).map(cbox => cbox.value).join(', ');
 
+    if (checkboxes.length == 0) {
+        alert("Veuillez sélectionner au moins une activité!")
+        return
+    }
+
     const age1 = parseInt(document.getElementById('first').value) || 0;
     const age2 = parseInt(document.getElementById('second').value) || 0;
     const age3 = parseInt(document.getElementById('third').value) || 0;
@@ -14,6 +19,11 @@ form.addEventListener("submit", (e) => {
     const age5 = parseInt(document.getElementById('five').value) || 0;
     const age6 = parseInt(document.getElementById('six').value) || 0;
     const totalParticipants = age1 + age2 + age3 + age4 + age5 + age6;
+
+    if (totalParticipants == 0) {
+        alert("Veuillez renseigner le nombre de personne(s)!")
+        return
+    }
 
     const formData = {
         activites: activites,
